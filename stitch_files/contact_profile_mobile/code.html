@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#7331df",
+                    "surface": "#f8f9ff",
+                    "surface-container-low": "#eff4ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#5b00c5",
+                    "on-tertiary-fixed": "#1b1a29",
+                    "surface-bright": "#f8f9ff",
+                    "outline-variant": "#ccc3d7",
+                    "secondary": "#5d5d67",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#27313f",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#e4e0f5",
+                    "surface-container-highest": "#d9e3f6",
+                    "on-error-container": "#93000a",
+                    "on-surface-variant": "#4a4455",
+                    "primary-container": "#6d28d9",
+                    "primary-fixed-dim": "#d3bbff",
+                    "surface-container": "#e6eeff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#e3e1ed",
+                    "tertiary-container": "#585667",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#403f4f",
+                    "secondary-container": "#e3e1ed",
+                    "surface-dim": "#d0dbed",
+                    "surface-variant": "#d9e3f6",
+                    "on-secondary-fixed": "#1a1b23",
+                    "surface-container-high": "#dee9fc",
+                    "on-primary-container": "#dac5ff",
+                    "on-surface": "#121c2a",
+                    "on-secondary-fixed-variant": "#46464f",
+                    "primary": "#5300b7",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#c7c4d8",
+                    "on-background": "#121c2a",
+                    "on-secondary-container": "#64636d",
+                    "primary-fixed": "#ebddff",
+                    "on-primary-fixed": "#250059",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-tertiary-container": "#d0cce0",
+                    "background": "#f8f9ff",
+                    "on-tertiary-fixed-variant": "#464555",
+                    "secondary-fixed-dim": "#c7c5d1",
+                    "outline": "#7b7486",
+                    "inverse-primary": "#d3bbff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "gutter": "24px",
+                    "stack-md": "16px",
+                    "container-max": "1440px",
+                    "stack-sm": "8px",
+                    "stack-lg": "32px",
+                    "margin-page": "40px"
+            },
+            "fontFamily": {
+                    "body-base": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-caps": ["Inter"]
+            },
+            "fontSize": {
+                    "body-base": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 20px rgba(109, 40, 217, 0.05);
+        }
+        .next-gen-shadow {
+            box-shadow: 0 10px 30px -10px rgba(109, 40, 217, 0.15), 0 4px 10px -5px rgba(109, 40, 217, 0.1);
+        }
+        .timeline-stem {
+            background: linear-gradient(to bottom, #d3bbff 0%, #d3bbff 100%);
+            width: 2px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-base text-on-surface antialiased min-h-screen flex flex-col">
+<!-- TopAppBar (Shared Component Implementation) -->
+<header class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl border-b border-white/20 shadow-[0_4px_20px_rgba(109,40,217,0.05)] flex justify-between items-center px-6 h-16">
+<div class="flex items-center gap-3">
+<button class="text-slate-500 hover:bg-violet-50 transition-colors active:scale-95 duration-200 rounded-full p-2">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<span class="text-xl font-bold text-violet-700 font-inter tracking-tight">Next-Gen CRM</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:bg-violet-50 transition-colors active:scale-95 duration-200 rounded-full p-2">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-violet-100 flex items-center justify-center overflow-hidden border border-violet-200">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="professional headshot of a smiling executive with modern glasses in a bright office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiFZXOwWKUq1lTBCDeqGc2LXM3zPRKzQXtyNQLD8aFFcEwD8hRpgt0rS6q4wcskxR588LsqsDnpqgOwhkUWS-EHRkGXpQE8GWQxSffB0iJoDq5Bg7_n_ez86Ktf5E2fV0DwbEl-3Rz5a_KHzubmSSev9Wr5Pszxw-GEtcNikcq6Vw5iI7UHKuSSjSgjO0mFT9dodpzMdctBcoLBIOwYLxz_bdgwrbNRGPJ9bjqYz8qNF2dhstHknuaCK8obPM_lUFXTHhkunGFMeW5"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-32 px-6 max-w-lg mx-auto w-full">
+<!-- Contact Header Profile -->
+<section class="flex flex-col items-center mb-stack-lg">
+<div class="relative mb-stack-md">
+<div class="w-24 h-24 rounded-[2rem] bg-violet-200 overflow-hidden next-gen-shadow border-2 border-white">
+<img alt="Contact Avatar" class="w-full h-full object-cover" data-alt="high-quality portrait of a creative professional male with a neat beard, soft lighting, minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs6nJje5wIes4XunvCtQq6hjgVCvAGeaizPF8g7l26HE3eu_J4_sqRL1DRwE6civMoPKrGTPqoenptMbHehIr5wNKBuZMpQxOaEdNg-NJhHjg6DZH4AZn81kvBTX428qxj3Z6o1YShqEG0dHVs807W8f5fwhE0P_Il_ROD874PBew8J5bIz6RytR5haLgcdyerFemuCDcuRECbANrDNbSd0MSxrk9zL7-nsGG2zhuXYnoEgO7sNMXMiDXtAsu7WrKfYXNnyR4zhnWt"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-green-500 w-6 h-6 rounded-full border-4 border-surface"></div>
+</div>
+<h1 class="text-headline-md font-headline-md text-on-surface text-center mb-1">Alexander Vance</h1>
+<p class="text-body-sm text-secondary mb-stack-lg uppercase tracking-widest font-semibold">Chief Technology Officer</p>
+<!-- Quick Action Buttons -->
+<div class="flex gap-stack-md w-full">
+<button class="flex-1 glass-card rounded-2xl py-stack-md flex flex-col items-center justify-center gap-2 text-violet-700 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-2xl" data-icon="call" data-weight="fill" style="font-variation-settings: 'FILL' 1;">call</span>
+<span class="text-label-caps font-label-caps">Call</span>
+</button>
+<button class="flex-1 glass-card rounded-2xl py-stack-md flex flex-col items-center justify-center gap-2 text-violet-700 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-2xl" data-icon="mail" data-weight="fill" style="font-variation-settings: 'FILL' 1;">mail</span>
+<span class="text-label-caps font-label-caps">Email</span>
+</button>
+<button class="flex-1 glass-card rounded-2xl py-stack-md flex flex-col items-center justify-center gap-2 text-violet-700 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-2xl" data-icon="more_horiz">more_horiz</span>
+<span class="text-label-caps font-label-caps">More</span>
+</button>
+</div>
+</section>
+<!-- Stats Grid -->
+<section class="grid grid-cols-2 gap-4 mb-stack-lg">
+<div class="p-stack-md rounded-2xl bg-surface-container-low border border-white/40">
+<p class="text-label-caps text-secondary mb-1">Deal Value</p>
+<p class="text-body-base font-bold text-on-surface">$124,500</p>
+</div>
+<div class="p-stack-md rounded-2xl bg-surface-container-low border border-white/40">
+<p class="text-label-caps text-secondary mb-1">Last Contact</p>
+<p class="text-body-base font-bold text-on-surface">2 days ago</p>
+</div>
+</section>
+<!-- Activity Timeline -->
+<section>
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="text-body-base font-bold text-on-surface">Recent Activity</h2>
+<button class="text-violet-700 text-body-sm font-semibold">View All</button>
+</div>
+<div class="relative pl-8">
+<!-- Vertical Stem -->
+<div class="absolute left-[11px] top-2 bottom-2 timeline-stem opacity-30"></div>
+<!-- Timeline Item 1 -->
+<div class="relative mb-stack-lg">
+<div class="absolute -left-8 top-1 w-6 h-6 rounded-full bg-violet-600 border-4 border-surface-container-low z-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-white" data-icon="call">call</span>
+</div>
+<div class="glass-card p-stack-md rounded-2xl">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-body-sm font-bold text-on-surface">Outcome: Positive Call</h3>
+<span class="text-[10px] text-secondary font-medium uppercase tracking-tighter">10:30 AM</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Discussed the Q4 roadmap and integration priorities for the enterprise tier.</p>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative mb-stack-lg">
+<div class="absolute -left-8 top-1 w-6 h-6 rounded-full bg-slate-400 border-4 border-surface-container-low z-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-white" data-icon="mail">mail</span>
+</div>
+<div class="glass-card p-stack-md rounded-2xl">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-body-sm font-bold text-on-surface">Proposal Sent</h3>
+<span class="text-[10px] text-secondary font-medium uppercase tracking-tighter">Yesterday</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Shared the final draft of the Service Level Agreement for legal review.</p>
+<div class="mt-2 inline-flex items-center gap-2 bg-violet-50 px-3 py-1 rounded-full border border-violet-100">
+<span class="material-symbols-outlined text-violet-700 text-sm" data-icon="description">description</span>
+<span class="text-[11px] text-violet-700 font-medium">Proposal_V2.pdf</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative mb-stack-lg">
+<div class="absolute -left-8 top-1 w-6 h-6 rounded-full bg-amber-500 border-4 border-surface-container-low z-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-white" data-icon="assignment">assignment</span>
+</div>
+<div class="glass-card p-stack-md rounded-2xl">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-body-sm font-bold text-on-surface">Task Completed</h3>
+<span class="text-[10px] text-secondary font-medium uppercase tracking-tighter">Oct 24</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Qualified lead after initial discovery phase and budget confirmation.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Section (Custom Implementation) -->
+<section class="fixed bottom-0 w-full z-50 bg-white/80 backdrop-blur-2xl border-t border-white/20 rounded-t-3xl shadow-[0_-8px_30px_rgba(109,40,217,0.08)] p-6">
+<div class="max-w-lg mx-auto">
+<div class="flex gap-4 items-center">
+<div class="relative flex-grow">
+<input class="w-full bg-[#F5F3FF] border-transparent focus:ring-2 focus:ring-violet-700/20 focus:border-violet-700 rounded-2xl py-3 px-5 text-body-sm placeholder-slate-400 transition-all outline-none" placeholder="Add a note or task..." type="text"/>
+<div class="absolute right-3 top-1/2 -translate-y-1/2 flex gap-2">
+<button class="text-slate-400 hover:text-violet-700 transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="attach_file">attach_file</span>
+</button>
+<button class="text-slate-400 hover:text-violet-700 transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="mic">mic</span>
+</button>
+</div>
+</div>
+<button class="w-12 h-12 bg-gradient-to-br from-[#6D28D9] to-[#8B5CF6] rounded-2xl text-white flex items-center justify-center next-gen-shadow active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="send" data-weight="fill" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+<!-- Shortcut Chips -->
+<div class="flex gap-2 mt-4 overflow-x-auto no-scrollbar pb-2">
+<button class="whitespace-nowrap px-4 py-2 bg-violet-700/10 text-violet-700 text-label-caps rounded-full font-bold hover:bg-violet-700/20 transition-colors">
+                    + TASK
+                </button>
+<button class="whitespace-nowrap px-4 py-2 bg-violet-700/10 text-violet-700 text-label-caps rounded-full font-bold hover:bg-violet-700/20 transition-colors">
+                    + EVENT
+                </button>
+<button class="whitespace-nowrap px-4 py-2 bg-violet-700/10 text-violet-700 text-label-caps rounded-full font-bold hover:bg-violet-700/20 transition-colors">
+                    + LOG CALL
+                </button>
+</div>
+</div>
+</section>
+</body></html>

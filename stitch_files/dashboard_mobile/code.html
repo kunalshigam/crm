@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Next-Gen CRM Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#7331df",
+                    "surface": "#f8f9ff",
+                    "surface-container-low": "#eff4ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed-variant": "#5b00c5",
+                    "on-tertiary-fixed": "#1b1a29",
+                    "surface-bright": "#f8f9ff",
+                    "outline-variant": "#ccc3d7",
+                    "secondary": "#5d5d67",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#27313f",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#e4e0f5",
+                    "surface-container-highest": "#d9e3f6",
+                    "on-error-container": "#93000a",
+                    "on-surface-variant": "#4a4455",
+                    "primary-container": "#6d28d9",
+                    "primary-fixed-dim": "#d3bbff",
+                    "surface-container": "#e6eeff",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#e3e1ed",
+                    "tertiary-container": "#585667",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#403f4f",
+                    "secondary-container": "#e3e1ed",
+                    "surface-dim": "#d0dbed",
+                    "surface-variant": "#d9e3f6",
+                    "on-secondary-fixed": "#1a1b23",
+                    "surface-container-high": "#dee9fc",
+                    "on-primary-container": "#dac5ff",
+                    "on-surface": "#121c2a",
+                    "on-secondary-fixed-variant": "#46464f",
+                    "primary": "#5300b7",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#c7c4d8",
+                    "on-background": "#121c2a",
+                    "on-secondary-container": "#64636d",
+                    "primary-fixed": "#ebddff",
+                    "on-primary-fixed": "#250059",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-tertiary-container": "#d0cce0",
+                    "background": "#f8f9ff",
+                    "on-tertiary-fixed-variant": "#464555",
+                    "secondary-fixed-dim": "#c7c5d1",
+                    "outline": "#7b7486",
+                    "inverse-primary": "#d3bbff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "gutter": "24px",
+                    "stack-md": "16px",
+                    "container-max": "1440px",
+                    "stack-sm": "8px",
+                    "stack-lg": "32px",
+                    "margin-page": "40px"
+            },
+            "fontFamily": {
+                    "body-base": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-caps": ["Inter"]
+            },
+            "fontSize": {
+                    "body-base": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(109, 40, 217, 0.04);
+        }
+        .next-gen-shadow {
+            box-shadow: 0 10px 40px -10px rgba(109, 40, 217, 0.15);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-base antialiased min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border-b border-white/20 dark:border-slate-800/50 shadow-[0_4px_20px_rgba(109,40,217,0.05)] flex justify-between items-center px-6 h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="Professional headshot of a smiling executive man with clean lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC864XZzCyWFgiypSKAsP5VlxC7QhP9Xx-ofX7q-eVG_lWE0CM2QbLiasys4QfmupMubDrhFpKBIEuD8wK4PilUdCOb0yS36r-kDrjaFjIPCcuutgKbSqDx7M_pI89TtbMtkS9-UD3yilt5O1w7-AqcNmSO3imaTPG4P2qwbIeepkxCAKdt5UTWB3YbjVarlpw9A28GzrB2cO6sGu-sX3qajhN2UwFZgWMKWcVCwsqCvqeBh5utcDmYx-VttCVpq3kzWm5FXvasjnZV"/>
+</div>
+<span class="text-xl font-bold text-violet-700 dark:text-violet-400 font-inter tracking-tight">Next-Gen CRM</span>
+</div>
+<button class="p-2 rounded-full text-violet-700 dark:text-violet-400 hover:bg-violet-50 dark:hover:bg-violet-900/20 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</header>
+<main class="pt-20 px-6 max-w-lg mx-auto">
+<!-- KPI Cards Section -->
+<section class="grid grid-cols-3 gap-3 mb-8 mt-4">
+<!-- Leads KPI -->
+<div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center text-center">
+<span class="text-label-caps font-label-caps text-secondary mb-1">Leads</span>
+<span class="text-headline-md font-headline-md text-primary">128</span>
+<span class="text-[10px] text-green-600 font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">arrow_drop_up</span>
+                    12%
+                </span>
+</div>
+<!-- Pipeline Value KPI -->
+<div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center text-center">
+<span class="text-label-caps font-label-caps text-secondary mb-1">Value</span>
+<span class="text-headline-md font-headline-md text-primary">$42k</span>
+<span class="text-[10px] text-green-600 font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">arrow_drop_up</span>
+                    8%
+                </span>
+</div>
+<!-- Conversion KPI -->
+<div class="glass-card rounded-2xl p-4 flex flex-col items-center justify-center text-center">
+<span class="text-label-caps font-label-caps text-secondary mb-1">Conv.</span>
+<span class="text-headline-md font-headline-md text-primary">24%</span>
+<span class="text-[10px] text-violet-600 font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">horizontal_rule</span>
+                    0%
+                </span>
+</div>
+</section>
+<!-- Pipeline Summary Section -->
+<section class="mb-8">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-headline-md font-headline-md text-on-surface">Pipeline</h2>
+<button class="text-body-sm font-label-caps text-primary">View Funnel</button>
+</div>
+<div class="next-gen-shadow bg-white rounded-3xl p-6 relative overflow-hidden">
+<!-- Abstract Design Element -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16"></div>
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-2xl bg-violet-100 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+</div>
+<div>
+<p class="text-body-base font-bold text-on-surface">Main Sales Pipeline</p>
+<p class="text-body-sm text-secondary">18 deals active this week</p>
+</div>
+</div>
+<!-- Pipeline Visualization -->
+<div class="space-y-3">
+<div class="space-y-1.5">
+<div class="flex justify-between text-[11px] font-bold uppercase tracking-wider text-secondary">
+<span>Prospecting</span>
+<span>45%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between text-[11px] font-bold uppercase tracking-wider text-secondary">
+<span>Proposal</span>
+<span>30%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary/70 rounded-full" style="width: 30%"></div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between text-[11px] font-bold uppercase tracking-wider text-secondary">
+<span>Negotiation</span>
+<span>15%</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary/40 rounded-full" style="width: 15%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Leads Section -->
+<section>
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-headline-md font-headline-md text-on-surface">Recent Leads</h2>
+<span class="material-symbols-outlined text-secondary" data-icon="filter_list">filter_list</span>
+</div>
+<div class="space-y-3">
+<!-- Lead Item 1 -->
+<div class="glass-card rounded-2xl p-4 flex items-center justify-between transition-transform active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-violet-50 flex items-center justify-center overflow-hidden">
+<img alt="Sarah Jenkins" class="w-full h-full object-cover" data-alt="Candid portrait of a professional woman with glasses in a modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSLvrgiDhEhvRENN91M2eXN47gSFtHDSB1eJZRLtAo0_znfuz7W6EF3dywJSBzC0jX9sFr9K1NOpTBfQ2ZTAeWtIpri6YjQQiPwNc0PEJQfBF1p2J3QHvdDkTFz17DzHI2He_VUCCvLvXX_PXX-Rb6cjAfA_VWYNSzAPfwSgS6FA0vm47RvbTzBnUigAtvh_YSk4jKf7EUj-yboRkQjfPeUyoVf-eCoscGE1119tqD9T1ATi9PTuJWGUS7LEetM4HRPXf4WoSej2MP"/>
+</div>
+<div>
+<p class="text-body-base font-bold text-on-surface">Sarah Jenkins</p>
+<p class="text-body-sm text-secondary">CloudScale Inc.</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-body-base font-bold text-primary">$8,400</p>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase">New</span>
+</div>
+</div>
+<!-- Lead Item 2 -->
+<div class="glass-card rounded-2xl p-4 flex items-center justify-between transition-transform active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-violet-50 flex items-center justify-center overflow-hidden">
+<img alt="Marcus Thorne" class="w-full h-full object-cover" data-alt="Portrait of a creative professional male with a beard and stylish hair in a bright studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP1h2iGEMT5LwNzXze9yx0ReEF2WiO2Nd5mVufmUVczJe-2T39wqUyOPuAf_fff61Juh2BX4R003UXwkem09us9T3f3u5gk1nMZu35m1y62EVLayV8wEcO6tR6erlvb_-0eALR5pvCLQnK6iMfdQqmEk4vss9BFREXg_aZyHKrDT15oA4E-gXwjj04SCgrTnpmr5hTR1afl47omOUJgvrtmDj9LHbLUtr_KV0KF0Wjzt7bgBq29nqXm5ViEJPurWdjzyiP51nI5Fyj"/>
+</div>
+<div>
+<p class="text-body-base font-bold text-on-surface">Marcus Thorne</p>
+<p class="text-body-sm text-secondary">Velocity Digital</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-body-base font-bold text-primary">$12,500</p>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-secondary text-[10px] font-bold uppercase">Follow-up</span>
+</div>
+</div>
+<!-- Lead Item 3 -->
+<div class="glass-card rounded-2xl p-4 flex items-center justify-between transition-transform active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-violet-50 flex items-center justify-center overflow-hidden">
+<img alt="Elena Rodriguez" class="w-full h-full object-cover" data-alt="Confident businesswoman looking at the camera with a friendly expression in a corporate environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhmeH34TGWjfssREAoXcelb_D-3vBrdQ9_iUzE-MMFklXx6BGMi8jBKJIG-hYUpW5IZNUEyHNyBxq_CGnmISvvD3kspcOPOcUEgpuoeBb-n7I6EkwdMcY1_JeRotrxVzhjS_RJ9MsxwYNt5p5gB0v2Mip5J_2XuSaUzDB3o3HQfej2F79YOM9PLBfzsAuWTh8ay_tDTOZMztS-wH3cat5O6PgVyHiuwnwcChpYyF6-L0PDXbbn11fPhajsO7FG1laT-EDddsEHB1t3"/>
+</div>
+<div>
+<p class="text-body-base font-bold text-on-surface">Elena Rodriguez</p>
+<p class="text-body-sm text-secondary">Apex Solutions</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-body-base font-bold text-primary">$5,200</p>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase">Hot</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-gradient-to-br from-violet-600 to-violet-800 text-white rounded-2xl shadow-xl shadow-violet-500/30 flex items-center justify-center active:scale-90 transition-transform z-40">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-3xl bg-white/80 dark:bg-slate-950/80 backdrop-blur-2xl border-t border-white/20 dark:border-slate-800/50 shadow-[0_-8px_30px_rgba(109,40,217,0.08)] flex justify-around items-center px-4 py-3 pb-safe">
+<!-- Active Tab: Home -->
+<a class="flex flex-col items-center justify-center text-violet-700 dark:text-violet-400 bg-violet-100/50 dark:bg-violet-900/30 rounded-2xl px-4 py-2 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-semibold uppercase tracking-wider font-inter">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-violet-600 dark:hover:text-violet-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">person_search</span>
+<span class="text-[10px] font-semibold uppercase tracking-wider font-inter">Leads</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-violet-600 dark:hover:text-violet-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">account_tree</span>
+<span class="text-[10px] font-semibold uppercase tracking-wider font-inter">Pipeline</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-violet-600 dark:hover:text-violet-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">assignment</span>
+<span class="text-[10px] font-semibold uppercase tracking-wider font-inter">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-violet-600 dark:hover:text-violet-300 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">analytics</span>
+<span class="text-[10px] font-semibold uppercase tracking-wider font-inter">Insights</span>
+</a>
+</nav>
+</body></html>

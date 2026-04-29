@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Profile - Luminal CRM</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#64636d",
+                        "primary-fixed": "#ebddff",
+                        "on-primary-fixed": "#250059",
+                        "primary": "#5300b7",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#c7c4d8",
+                        "on-background": "#121c2a",
+                        "on-primary-container": "#dac5ff",
+                        "on-surface": "#121c2a",
+                        "on-secondary-fixed-variant": "#46464f",
+                        "surface-container-high": "#dee9fc",
+                        "on-secondary-fixed": "#1a1b23",
+                        "inverse-primary": "#d3bbff",
+                        "outline": "#7b7486",
+                        "secondary-fixed-dim": "#c7c5d1",
+                        "on-tertiary-fixed-variant": "#464555",
+                        "on-tertiary-container": "#d0cce0",
+                        "background": "#f8f9ff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#e4e0f5",
+                        "secondary": "#5d5d67",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#27313f",
+                        "surface-bright": "#f8f9ff",
+                        "outline-variant": "#ccc3d7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#5b00c5",
+                        "on-tertiary-fixed": "#1b1a29",
+                        "surface": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-tint": "#7331df",
+                        "surface-variant": "#d9e3f6",
+                        "surface-dim": "#d0dbed",
+                        "tertiary": "#403f4f",
+                        "secondary-container": "#e3e1ed",
+                        "secondary-fixed": "#e3e1ed",
+                        "tertiary-container": "#585667",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#d3bbff",
+                        "surface-container": "#e6eeff",
+                        "on-error": "#ffffff",
+                        "primary-container": "#6d28d9",
+                        "surface-container-highest": "#d9e3f6",
+                        "on-error-container": "#93000a",
+                        "on-surface-variant": "#4a4455"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-page": "40px",
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "container-max": "1440px",
+                        "unit": "4px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-base": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-base": ["16px", { "lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 24px rgba(109, 40, 217, 0.05);
+        }
+        .hover-shadow:hover {
+            box-shadow: 0 10px 30px rgba(109, 40, 217, 0.1), 0 0 0 1px rgba(109, 40, 217, 0.05);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+        .timeline-stem::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            bottom: 0;
+            left: 24px;
+            width: 2px;
+            background: rgba(109, 40, 217, 0.1);
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-base antialiased flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 flex flex-col h-full py-6 space-y-4 bg-slate-50/50 dark:bg-slate-950/50 backdrop-blur-2xl text-violet-700 dark:text-violet-400 font-sans text-sm antialiased h-screen w-64 border-r border-slate-200 shadow-[4px_0_24px_rgba(109,40,217,0.03)] z-50">
+<div class="px-6 pb-4">
+<h1 class="text-2xl font-black text-violet-700 dark:text-violet-400">Luminal</h1>
+<p class="text-xs text-slate-500 mt-1">Enterprise Tier</p>
+</div>
+<div class="flex-1 flex flex-col space-y-2 px-3">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:text-violet-600 hover:bg-violet-50 transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-violet-100/50 text-violet-700 border-r-2 border-violet-600 active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-semibold">Contacts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:text-violet-600 hover:bg-violet-50 transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span>Leads</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:text-violet-600 hover:bg-violet-50 transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:text-violet-600 hover:bg-violet-50 transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</div>
+<div class="px-6 mt-auto">
+<button class="w-full py-2.5 bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6] text-white rounded-lg shadow-lg hover:shadow-xl transition-shadow flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">person_add</span>
+                Invite Team
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 flex items-center justify-between px-6 h-16 w-full bg-white/70 backdrop-blur-xl border-b border-slate-200 shadow-sm shadow-violet-500/5 font-sans text-sm font-medium tracking-tight">
+<div class="flex items-center gap-4 w-1/3">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all text-sm" placeholder="Search contacts, companies..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-violet-50/50 rounded-full transition-colors scale-95 duration-150 ease-out">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-violet-50/50 rounded-full transition-colors scale-95 duration-150 ease-out">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border-2 border-white shadow-sm ml-2">
+<img alt="User profile" data-alt="close up portrait of a professional man in a bright office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7zm9sIgnPq-JGQBbn08cAv7aqERbI4sithwOUrYdCw7vVQczIFPx1BDkAdV9_oNgSQP3qvVqP56Q0r2RIa1tGJdBFRnxiI24MhSRLvcKUmKjrvBnAahaSzI1tDEaxoFw80rpHzav2D7lASwwVTqyo1td4Lv8bD-VXTqndvTh3b7Y41uDJs3peuM8ruHQUcgB_9swcLZ1ar8d8FNtIRzWFSM6lJJJOU56TvVuY3ZbmZ0nNYigbIpRaWx-PcFREHbd__fJvbyjP00dI"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="flex-1 p-8 max-w-[1440px] mx-auto w-full grid grid-cols-12 gap-6">
+<!-- Left Column: Profile -->
+<div class="col-span-12 lg:col-span-3 space-y-6">
+<!-- Profile Card -->
+<div class="glass-card rounded-xl p-6 flex flex-col items-center text-center">
+<div class="h-24 w-24 rounded-full overflow-hidden border-4 border-white shadow-md mb-4 relative">
+<img alt="Elena Rodriguez" data-alt="professional headshot of a young hispanic woman smiling in a bright modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjrqMRllwsp0RfGz-VSLk6hXqRLm-Vhf_uvahFpQA_YkD1zvPcRzFSm4l1sWiFW45HD4K45YDBolhWkZSorTZHsOY7xxgaq8nT7-XQAgPSpSIEDb6x16hlC6eSkSiO3Fsl88bIuitx3FMe1Axm9Ap50IJxD0P8OBUI__JjDqTr4bg9kTa8ZSB2xB2ZTcVArc1VmqlIPDWK7aP6ZO3LUl4K4fnDvTHAWByZVLc5nsE9yJlvVMou4GyNEouCuFD0jQurS_Iny7705LCe"/>
+<div class="absolute bottom-1 right-1 h-3 w-3 bg-green-500 rounded-full border-2 border-white"></div>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-1">Elena Rodriguez</h2>
+<p class="font-body-sm text-body-sm text-secondary mb-4">VP of Operations @ TechFlow Inc.</p>
+<div class="flex flex-wrap gap-2 justify-center mb-6">
+<span class="px-3 py-1 bg-primary/10 text-primary font-label-caps text-label-caps rounded-full">Key Decision Maker</span>
+<span class="px-3 py-1 bg-surface-variant text-on-surface-variant font-label-caps text-label-caps rounded-full">Enterprise</span>
+</div>
+<div class="flex gap-3 w-full">
+<button class="flex-1 py-2 bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6] text-white rounded-lg shadow-md hover:shadow-lg transition-shadow font-body-sm text-body-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">mail</span> Email
+                        </button>
+<button class="flex-1 py-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors font-body-sm text-body-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">call</span> Call
+                        </button>
+</div>
+</div>
+<!-- Contact Details -->
+<div class="glass-card rounded-xl p-6">
+<h3 class="font-headline-md text-body-base font-semibold mb-4 text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">contact_page</span> Details
+                    </h3>
+<div class="space-y-4">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-outline mt-0.5">mail</span>
+<div>
+<p class="font-body-sm text-body-sm text-secondary">Email</p>
+<a class="font-body-sm text-body-sm text-primary hover:underline" href="#">elena.r@techflow.io</a>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-outline mt-0.5">phone</span>
+<div>
+<p class="font-body-sm text-body-sm text-secondary">Phone</p>
+<p class="font-body-sm text-body-sm text-on-surface">+1 (555) 019-2834</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-outline mt-0.5">location_on</span>
+<div>
+<p class="font-body-sm text-body-sm text-secondary">Location</p>
+<p class="font-body-sm text-body-sm text-on-surface">San Francisco, CA</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-outline mt-0.5">link</span>
+<div>
+<p class="font-body-sm text-body-sm text-secondary">Social</p>
+<div class="flex gap-2 mt-1">
+<a class="text-primary hover:text-primary-container" href="#"><span class="material-symbols-outlined text-sm">language</span></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Opportunities -->
+<div class="glass-card rounded-xl p-6">
+<h3 class="font-headline-md text-body-base font-semibold mb-4 text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">monetization_on</span> Active Deals
+                    </h3>
+<div class="space-y-3">
+<div class="p-3 bg-surface-container-lowest rounded-lg border border-surface-variant hover-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<p class="font-body-sm text-body-sm font-semibold text-on-surface">Q3 Expansion License</p>
+<span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">80%</span>
+</div>
+<p class="font-headline-md text-body-base text-primary mb-1">$45,000</p>
+<p class="font-body-sm text-label-caps text-secondary">Closing: Sep 15, 2024</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Center Column: Timeline -->
+<div class="col-span-12 lg:col-span-6">
+<div class="glass-card rounded-xl p-8 h-full">
+<div class="flex justify-between items-center mb-6 border-b border-surface-variant pb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Activity History</h2>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 text-sm bg-primary/10 text-primary rounded-md font-medium hover:bg-primary/20 transition-colors">All</button>
+<button class="px-3 py-1.5 text-sm text-secondary hover:bg-surface-variant rounded-md transition-colors">Emails</button>
+<button class="px-3 py-1.5 text-sm text-secondary hover:bg-surface-variant rounded-md transition-colors">Calls</button>
+</div>
+</div>
+<div class="relative timeline-stem pl-4">
+<!-- Timeline Item 1 -->
+<div class="relative pl-8 mb-8 z-10">
+<div class="absolute left-[-12px] top-1 h-8 w-8 rounded-full bg-white border-2 border-primary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary text-sm">videocam</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-surface-variant shadow-sm hover-shadow">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="font-body-sm text-body-sm font-semibold text-on-surface">Discovery Call Completed</p>
+<p class="font-body-sm text-label-caps text-secondary">with Sarah Jenkins (AE)</p>
+</div>
+<span class="font-body-sm text-label-caps text-secondary">Today, 10:30 AM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Discussed Q3 expansion needs. Elena is very interested in the new analytics module. Agreed to send proposal by EOD.</p>
+<div class="mt-3 flex gap-2">
+<span class="px-2 py-1 bg-surface-variant text-on-surface-variant text-xs rounded flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">attachment</span> discovery_notes.pdf</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-8 mb-8 z-10">
+<div class="absolute left-[-12px] top-1 h-8 w-8 rounded-full bg-white border-2 border-outline-variant flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-secondary text-sm">mail</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-surface-variant shadow-sm hover-shadow opacity-80">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="font-body-sm text-body-sm font-semibold text-on-surface">Email Sent: Follow up on pricing</p>
+<p class="font-body-sm text-label-caps text-secondary">by Automated Sequence</p>
+</div>
+<span class="font-body-sm text-label-caps text-secondary">Yesterday, 2:15 PM</span>
+</div>
+<div class="mt-2 p-3 bg-surface rounded text-sm text-secondary border-l-2 border-primary-container">
+                                    "Hi Elena, following up on our last conversation regarding the enterprise tier pricing..."
+                                </div>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-8 mb-8 z-10">
+<div class="absolute left-[-12px] top-1 h-8 w-8 rounded-full bg-white border-2 border-outline-variant flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-secondary text-sm">edit_calendar</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg border border-surface-variant shadow-sm hover-shadow opacity-80">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-body-sm text-body-sm font-semibold text-on-surface">Meeting Scheduled</p>
+<p class="font-body-sm text-body-sm text-secondary mt-1">Product Demo set for next week.</p>
+</div>
+<span class="font-body-sm text-label-caps text-secondary">Aug 24, 2024</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Actions & Notes -->
+<div class="col-span-12 lg:col-span-3 space-y-6">
+<!-- Quick Actions -->
+<div class="glass-card rounded-xl p-6">
+<h3 class="font-headline-md text-body-base font-semibold mb-4 text-on-surface">Quick Actions</h3>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex flex-col items-center justify-center p-3 rounded-lg bg-surface-container hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors text-secondary group">
+<span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">event</span>
+<span class="font-label-caps text-label-caps">Meeting</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 rounded-lg bg-surface-container hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors text-secondary group">
+<span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">task</span>
+<span class="font-label-caps text-label-caps">Task</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 rounded-lg bg-surface-container hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors text-secondary group">
+<span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">edit_note</span>
+<span class="font-label-caps text-label-caps">Note</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 rounded-lg bg-surface-container hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors text-secondary group">
+<span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">attach_file</span>
+<span class="font-label-caps text-label-caps">File</span>
+</button>
+</div>
+</div>
+<!-- Upcoming Tasks -->
+<div class="glass-card rounded-xl p-6">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-md text-body-base font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span> Tasks
+                        </h3>
+<button class="text-primary hover:text-primary-container"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+<div class="space-y-3">
+<div class="flex items-start gap-3 p-2 hover:bg-surface-container rounded-lg transition-colors group cursor-pointer">
+<input class="mt-1 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">Send Q3 Proposal</p>
+<p class="font-body-sm text-label-caps text-error mt-0.5">Due Today</p>
+</div>
+</div>
+<div class="flex items-start gap-3 p-2 hover:bg-surface-container rounded-lg transition-colors group cursor-pointer">
+<input class="mt-1 rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface group-hover:text-primary transition-colors">Prep for Demo</p>
+<p class="font-body-sm text-label-caps text-secondary mt-0.5">Due Tomorrow</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Pinned Notes -->
+<div class="glass-card rounded-xl p-6 bg-gradient-to-br from-surface-container-lowest to-surface-container-low">
+<h3 class="font-headline-md text-body-base font-semibold mb-4 text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">push_pin</span> Pinned Note
+                    </h3>
+<div class="p-4 bg-yellow-50/50 border border-yellow-200/50 rounded-lg text-sm text-on-surface-variant relative">
+<span class="material-symbols-outlined absolute top-2 right-2 text-yellow-600/50 text-sm transform rotate-45">push_pin</span>
+                        "Prefers communication via email. Do not call before 10 AM PST. Highly focused on ROI metrics for Q3."
+                    </div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

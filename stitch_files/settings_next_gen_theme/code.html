@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Luminal CRM - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#64636d",
+                        "primary-fixed": "#ebddff",
+                        "on-primary-fixed": "#250059",
+                        "primary": "#5300b7",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#c7c4d8",
+                        "on-background": "#121c2a",
+                        "on-primary-container": "#dac5ff",
+                        "on-surface": "#121c2a",
+                        "on-secondary-fixed-variant": "#46464f",
+                        "surface-container-high": "#dee9fc",
+                        "on-secondary-fixed": "#1a1b23",
+                        "inverse-primary": "#d3bbff",
+                        "outline": "#7b7486",
+                        "secondary-fixed-dim": "#c7c5d1",
+                        "on-tertiary-fixed-variant": "#464555",
+                        "on-tertiary-container": "#d0cce0",
+                        "background": "#f8f9ff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#e4e0f5",
+                        "secondary": "#5d5d67",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#27313f",
+                        "surface-bright": "#f8f9ff",
+                        "outline-variant": "#ccc3d7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#5b00c5",
+                        "on-tertiary-fixed": "#1b1a29",
+                        "surface": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-tint": "#7331df",
+                        "surface-variant": "#d9e3f6",
+                        "surface-dim": "#d0dbed",
+                        "tertiary": "#403f4f",
+                        "secondary-container": "#e3e1ed",
+                        "secondary-fixed": "#e3e1ed",
+                        "tertiary-container": "#585667",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#d3bbff",
+                        "surface-container": "#e6eeff",
+                        "on-error": "#ffffff",
+                        "primary-container": "#6d28d9",
+                        "surface-container-highest": "#d9e3f6",
+                        "on-error-container": "#93000a",
+                        "on-surface-variant": "#4a4455"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-page": "40px",
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "container-max": "1440px",
+                        "unit": "4px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-base": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-base": ["16px", { "lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 24px rgba(109, 40, 217, 0.03);
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #6d28d9;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #6d28d9;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base antialiased flex">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-screen w-64 border-r border-white/10 border-slate-200 bg-slate-50/50 backdrop-blur-2xl shadow-[4px_0_24px_rgba(109,40,217,0.03)] py-6 space-y-4 z-50">
+<div class="px-6 pb-6 border-b border-slate-200/50 mb-4">
+<h1 class="text-2xl font-black text-violet-700 font-display-lg text-primary">Luminal</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enterprise Tier</p>
+</div>
+<div class="flex-1 flex flex-col space-y-1 px-4">
+<a class="flex items-center px-4 py-3 rounded-xl font-sans text-sm antialiased text-slate-600 hover:text-violet-600 hover:bg-violet-50 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined mr-3 text-slate-400 group-hover:text-violet-600 transition-colors">dashboard</span>
+<span class="font-body-base text-body-base font-medium">Dashboard</span>
+</a>
+<a class="flex items-center px-4 py-3 rounded-xl font-sans text-sm antialiased text-slate-600 hover:text-violet-600 hover:bg-violet-50 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined mr-3 text-slate-400 group-hover:text-violet-600 transition-colors">group</span>
+<span class="font-body-base text-body-base font-medium">Contacts</span>
+</a>
+<a class="flex items-center px-4 py-3 rounded-xl font-sans text-sm antialiased text-slate-600 hover:text-violet-600 hover:bg-violet-50 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined mr-3 text-slate-400 group-hover:text-violet-600 transition-colors">leaderboard</span>
+<span class="font-body-base text-body-base font-medium">Leads</span>
+</a>
+<a class="flex items-center px-4 py-3 rounded-xl font-sans text-sm antialiased text-slate-600 hover:text-violet-600 hover:bg-violet-50 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined mr-3 text-slate-400 group-hover:text-violet-600 transition-colors">insights</span>
+<span class="font-body-base text-body-base font-medium">Analytics</span>
+</a>
+<a class="flex items-center px-4 py-3 rounded-xl font-sans text-sm antialiased bg-violet-100/50 text-violet-700 border-r-2 border-violet-600 active:scale-98 transition-transform group" href="#">
+<span class="material-symbols-outlined mr-3 text-violet-700" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-body-base text-body-base font-semibold">Settings</span>
+</a>
+</div>
+<div class="px-6 mt-auto">
+<button class="w-full py-3 px-4 bg-gradient-to-r from-primary-container to-[#8B5CF6] text-on-primary rounded-xl font-body-sm text-body-sm font-semibold shadow-md shadow-primary-container/20 hover:shadow-lg hover:shadow-primary-container/30 transition-all duration-200 transform hover:-translate-y-0.5 flex justify-center items-center">
+<span class="material-symbols-outlined mr-2 text-[18px]">person_add</span>
+                Invite Team
+            </button>
+<div class="mt-6 flex items-center p-3 rounded-xl border border-outline-variant/30 bg-surface-container-lowest">
+<img alt="CRM Workspace Logo" class="h-10 w-10 rounded-full border border-outline-variant" data-alt="Professional headshot of a man in a modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJZSDCRwMweMhfjHpyqPpoTqlBIJeWNbpLGJ7aH3BKK-DMWzFZyunK1V39e_AjDlPUXVvY17DGZ-7cgY8G7f9c8HRrwSaUB1vZ8BBxNiw3Lm0GQmnUUZvhAMs4xn15-xKGWf2VBMrXG40blIAtlMoMB1YO38bqiB81da45VgNhLNqrWEQjFtkt4tk-C9megJj0aBRWqeNewQitzlB6dEEbf8f2ogggT3iWPrJr08wfa5Rt-F2lMKDz9JRDQqaKHwsjRUeW5fjyQTFi"/>
+<div class="ml-3 overflow-hidden">
+<p class="font-body-sm text-body-sm font-medium text-on-surface truncate">Alex Mercer</p>
+<p class="font-label-caps text-label-caps text-on-surface-variant truncate">Admin</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 min-h-screen flex flex-col relative">
+<!-- TopNavBar (Mobile mainly, but integrated for header consistency) -->
+<header class="sticky top-0 z-40 flex items-center justify-between px-6 h-16 w-full bg-white/70 backdrop-blur-xl border-b border-white/20 border-b border-slate-200/50 shadow-sm shadow-violet-500/5 md:hidden">
+<div class="flex items-center">
+<span class="text-xl font-bold tracking-tighter text-violet-700 font-display-lg text-primary mr-4">Luminal CRM</span>
+</div>
+<div class="flex items-center space-x-2">
+<button class="p-2 rounded-full text-slate-500 hover:bg-violet-50/50 transition-colors scale-95 duration-150 ease-out">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full text-slate-500 hover:bg-violet-50/50 transition-colors scale-95 duration-150 ease-out">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<img alt="User profile" class="h-8 w-8 rounded-full ml-2 border border-outline-variant" data-alt="Professional headshot of a man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWJD48HNjPNDbJnIuRtUlaRKmzAxp8xpj0Z-9oyb468msYat0ZSwyT1zeku7bY0EZS2YcEDAltdOzOd-i_58EkyNzf6O3mugrYZPbEQnUokNtLl_hFwUPILb844jbrwelutvDDpM12iHfvEiAg0OjWdNPWr-k01IJeTjezqqiE0e967ZbgjrVokf_chK7JBEUSOI0-0OgWDoZteXPtTI_HYqLiv2kfmlzhExPmZS5UvrHmX_W_r_iXGsqDd5sleHBcnEu-M7UQlQcj"/>
+</div>
+</header>
+<!-- Settings Canvas -->
+<div class="p-6 md:p-10 max-w-[1080px] w-full mx-auto space-y-8 pb-20">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-background mb-2">Workspace Settings</h2>
+<p class="font-body-base text-body-base text-on-surface-variant">Manage your profile, team, and system preferences.</p>
+</div>
+<div class="hidden md:flex space-x-3">
+<button class="px-5 py-2.5 rounded-lg font-body-sm text-body-sm font-medium bg-surface-container-high text-on-surface hover:bg-surface-variant transition-colors">Discard</button>
+<button class="px-5 py-2.5 rounded-lg font-body-sm text-body-sm font-medium bg-gradient-to-r from-primary-container to-[#8B5CF6] text-on-primary shadow-lg shadow-primary-container/20 hover:shadow-xl hover:shadow-primary-container/30 transition-all hover:-translate-y-0.5">Save Changes</button>
+</div>
+</div>
+<!-- Bento Grid Layout for Settings -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Profile & Security Column -->
+<div class="lg:col-span-1 space-y-6">
+<!-- Profile Card -->
+<div class="glass-panel rounded-2xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary-container">account_circle</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6 border-b border-outline-variant/30 pb-4">Personal Profile</h3>
+<div class="flex items-center space-x-4 mb-6">
+<div class="relative">
+<img alt="Profile" class="h-20 w-20 rounded-full border-2 border-surface-container shadow-sm" data-alt="Professional headshot of a man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVjJwFQ9Xv5sVJk6zCZd2vO9n8P52TeSkpEoDsLJ8Gt4gLZQ8dmnLpvgQs943U--FrPydeeoCwX9vJ2llF4sC764c8px7PtqJXUjTIQZVGgAV1g2tP33KEmU53OzXwOd2imIPCskLYyv-AsajIS19In3fZDpSPCY4l5ZTROcVRbZZ-KRczIgt7Q0w2_Ie3GOClZUX4oNJ-_s1Q1HJpDLoug1yzuWdoUUkVbZ9WXfCtaYDavsemSFj1w-kyY_5IAxFxAG-OhumJD5RG"/>
+<button class="absolute bottom-0 right-0 h-6 w-6 bg-primary-container text-on-primary rounded-full flex items-center justify-center border-2 border-surface-container-lowest shadow-sm hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[14px]">edit</span>
+</button>
+</div>
+<div>
+<button class="font-body-sm text-body-sm font-medium text-primary-container hover:text-primary transition-colors">Upload new</button>
+<p class="font-label-caps text-label-caps text-on-surface-variant mt-1">JPG or PNG. Max 2MB.</p>
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase">Full Name</label>
+<input class="w-full bg-[#F5F3FF] border-transparent rounded-lg px-4 py-2.5 font-body-base text-body-base text-on-surface focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all" type="text" value="Alex Mercer"/>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase">Email Address</label>
+<input class="w-full bg-[#F5F3FF] border-transparent rounded-lg px-4 py-2.5 font-body-base text-body-base text-on-surface focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all" type="email" value="alex.mercer@luminal.inc"/>
+</div>
+</div>
+</div>
+<!-- Security Settings -->
+<div class="glass-panel rounded-2xl p-6">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6 border-b border-outline-variant/30 pb-4">Security</h3>
+<div class="space-y-5">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-body-base text-body-base font-medium text-on-surface">Two-Factor Auth</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Recommended for admins</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 top-0 left-0 transition-all duration-300 ease-in-out border-outline-variant" id="tfa-toggle" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-outline-variant cursor-pointer transition-colors duration-300 ease-in-out" for="tfa-toggle"></label>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-body-base text-body-base font-medium text-on-surface">Password</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Last changed 3 months ago</p>
+</div>
+<button class="font-body-sm text-body-sm font-medium text-primary-container hover:text-primary transition-colors">Update</button>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-body-base text-body-base font-medium text-on-surface">Active Sessions</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">3 devices connected</p>
+</div>
+<button class="font-body-sm text-body-sm font-medium text-primary-container hover:text-primary transition-colors">Review</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Settings Column -->
+<div class="lg:col-span-2 space-y-6">
+<!-- Preferences Card -->
+<div class="glass-panel rounded-2xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6 border-b border-outline-variant/30 pb-4">Workspace Preferences</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-6">
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase">Timezone</label>
+<div class="relative">
+<select class="w-full bg-[#F5F3FF] border-transparent rounded-lg px-4 py-3 font-body-base text-body-base text-on-surface appearance-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all">
+<option>(GMT-08:00) Pacific Time</option>
+<option>(GMT-05:00) Eastern Time</option>
+<option>(GMT+00:00) London</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase">Currency Format</label>
+<div class="relative">
+<select class="w-full bg-[#F5F3FF] border-transparent rounded-lg px-4 py-3 font-body-base text-body-base text-on-surface appearance-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all">
+<option>USD ($)</option>
+<option>EUR (€)</option>
+<option>GBP (£)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase">Default Dashboard View</label>
+<div class="flex space-x-2">
+<button class="flex-1 py-2.5 rounded-lg border border-primary-container bg-primary-container/10 text-primary-container font-body-sm text-body-sm font-medium transition-all text-center">Sales Pipeline</button>
+<button class="flex-1 py-2.5 rounded-lg border border-outline-variant/50 bg-transparent text-on-surface-variant font-body-sm text-body-sm font-medium hover:bg-surface-container-low transition-all text-center">Activity Feed</button>
+</div>
+</div>
+<div>
+<label class="block font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase">Notification Density</label>
+<div class="w-full bg-surface-container-high rounded-full h-1.5 mt-4 relative">
+<div class="bg-primary-container h-1.5 rounded-full absolute top-0 left-0" style="width: 50%"></div>
+<div class="absolute -top-1.5 left-1/2 w-4 h-4 bg-primary rounded-full shadow border-2 border-white -ml-2 cursor-pointer"></div>
+</div>
+<div class="flex justify-between mt-2 font-body-sm text-body-sm text-on-surface-variant">
+<span>Low</span>
+<span>Standard</span>
+<span>High</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Integrations Section -->
+<div class="glass-panel rounded-2xl p-8">
+<div class="flex justify-between items-center mb-6 border-b border-outline-variant/30 pb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">Connected Apps</h3>
+<button class="text-primary-container font-body-sm text-body-sm font-medium flex items-center hover:text-primary transition-colors">
+<span class="material-symbols-outlined mr-1 text-[18px]">add</span> Add Integration
+                            </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Integration Card 1 -->
+<div class="border border-outline-variant/30 rounded-xl p-4 bg-surface-container-lowest flex items-start space-x-4 hover:border-primary-container/30 hover:shadow-sm transition-all group cursor-pointer">
+<div class="h-10 w-10 rounded-lg bg-[#EAE8FD] flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-body-base text-body-base font-semibold text-on-surface">Google Workspace</h4>
+<span class="px-2 py-0.5 rounded-full bg-[#EAE8FD] text-primary-container font-label-caps text-label-caps text-[10px]">Connected</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-2">Sync emails, calendar events, and drive documents directly to leads.</p>
+</div>
+</div>
+<!-- Integration Card 2 -->
+<div class="border border-outline-variant/30 rounded-xl p-4 bg-surface-container-lowest flex items-start space-x-4 hover:border-primary-container/30 hover:shadow-sm transition-all group cursor-pointer">
+<div class="h-10 w-10 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface shrink-0">
+<span class="material-symbols-outlined">chat</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h4 class="font-body-base text-body-base font-semibold text-on-surface">Slack</h4>
+<button class="text-outline hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-2">Get deal alerts and daily digest notifications in designated channels.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Mobile Save Button (Sticky bottom) -->
+<div class="md:hidden fixed bottom-0 left-0 w-full p-4 bg-surface-container-lowest border-t border-outline-variant/20 z-40 pb-safe">
+<button class="w-full py-3 rounded-lg font-body-base text-body-base font-semibold bg-primary-container text-on-primary shadow-lg">Save All Changes</button>
+</div>
+</div>
+</main>
+</body></html>

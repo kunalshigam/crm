@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Luminal CRM - Leads Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#64636d",
+                        "primary-fixed": "#ebddff",
+                        "on-primary-fixed": "#250059",
+                        "primary": "#5300b7",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#c7c4d8",
+                        "on-background": "#121c2a",
+                        "on-primary-container": "#dac5ff",
+                        "on-surface": "#121c2a",
+                        "on-secondary-fixed-variant": "#46464f",
+                        "surface-container-high": "#dee9fc",
+                        "on-secondary-fixed": "#1a1b23",
+                        "inverse-primary": "#d3bbff",
+                        "outline": "#7b7486",
+                        "secondary-fixed-dim": "#c7c5d1",
+                        "on-tertiary-fixed-variant": "#464555",
+                        "on-tertiary-container": "#d0cce0",
+                        "background": "#f8f9ff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#e4e0f5",
+                        "secondary": "#5d5d67",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#27313f",
+                        "surface-bright": "#f8f9ff",
+                        "outline-variant": "#ccc3d7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#5b00c5",
+                        "on-tertiary-fixed": "#1b1a29",
+                        "surface": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-tint": "#7331df",
+                        "surface-variant": "#d9e3f6",
+                        "surface-dim": "#d0dbed",
+                        "tertiary": "#403f4f",
+                        "secondary-container": "#e3e1ed",
+                        "secondary-fixed": "#e3e1ed",
+                        "tertiary-container": "#585667",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#d3bbff",
+                        "surface-container": "#e6eeff",
+                        "on-error": "#ffffff",
+                        "primary-container": "#6d28d9",
+                        "surface-container-highest": "#d9e3f6",
+                        "on-error-container": "#93000a",
+                        "on-surface-variant": "#4a4455"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-page": "40px",
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "container-max": "1440px",
+                        "unit": "4px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-base": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-base": ["16px", { "lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Base application of font settings to classes */
+        .font-body-base { font-family: 'Inter', sans-serif; }
+        .font-display-lg { font-family: 'Inter', sans-serif; }
+        .font-headline-md { font-family: 'Inter', sans-serif; }
+        .font-body-sm { font-family: 'Inter', sans-serif; }
+        .font-label-caps { font-family: 'Inter', sans-serif; }
+        
+        /* Glassmorphism utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        
+        /* Custom scrollbar for data table */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d0dbed; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c7c5d1; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-base text-body-base antialiased flex h-screen overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar Component -->
+<nav class="fixed left-0 top-0 flex flex-col h-full py-6 space-y-4 h-screen w-64 border-r border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 backdrop-blur-2xl shadow-[4px_0_24px_rgba(109,40,217,0.03)] z-50">
+<div class="px-6 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-container to-primary flex items-center justify-center shadow-md shadow-primary/20">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 18px;">auto_awesome</span>
+</div>
+<div>
+<h1 class="text-2xl font-black text-violet-700 dark:text-violet-400 tracking-tight leading-none">Luminal</h1>
+<p class="text-[10px] uppercase font-bold tracking-wider text-slate-500 mt-1">Enterprise Tier</p>
+</div>
+</div>
+</div>
+<div class="flex-1 px-3 space-y-1 overflow-y-auto">
+<!-- Dashboard (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-300 hover:bg-violet-50 dark:hover:bg-slate-900 transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">dashboard</span>
+<span class="font-sans text-sm antialiased font-medium">Dashboard</span>
+</a>
+<!-- Contacts (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-300 hover:bg-violet-50 dark:hover:bg-slate-900 transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">group</span>
+<span class="font-sans text-sm antialiased font-medium">Contacts</span>
+</a>
+<!-- Leads (Active - Semantic Match) -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-violet-100/50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 border-r-2 border-violet-600 transition-all duration-200 active:scale-98 shadow-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 20px;">leaderboard</span>
+<span class="font-sans text-sm antialiased font-semibold">Leads</span>
+</a>
+<!-- Analytics (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-300 hover:bg-violet-50 dark:hover:bg-slate-900 transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">insights</span>
+<span class="font-sans text-sm antialiased font-medium">Analytics</span>
+</a>
+<!-- Settings (Inactive) -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-300 hover:bg-violet-50 dark:hover:bg-slate-900 transition-all duration-200 active:scale-98" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">settings</span>
+<span class="font-sans text-sm antialiased font-medium">Settings</span>
+</a>
+</div>
+<div class="px-4 mt-auto">
+<button class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-surface text-primary border border-primary/20 hover:bg-primary hover:text-on-primary transition-colors font-sans text-sm font-semibold shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 18px;">person_add</span>
+                Invite Team
+            </button>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col ml-64 relative bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-surface-container-low via-background to-background">
+<!-- TopNavBar Component -->
+<header class="sticky top-0 z-40 flex items-center justify-between px-6 h-16 w-full docked border-b border-white/20 dark:border-slate-800/50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-sm shadow-violet-500/5">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-64 group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-violet-600 transition-colors" style="font-size: 20px;">search</span>
+<input class="w-full bg-slate-100/50 hover:bg-slate-100 focus:bg-white border border-transparent focus:border-violet-300 focus:ring-4 focus:ring-violet-500/10 rounded-lg pl-10 pr-4 py-1.5 font-sans text-sm text-slate-700 placeholder:text-slate-400 transition-all outline-none" placeholder="Search everywhere..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full text-slate-500 dark:text-slate-400 hover:bg-violet-50/50 dark:hover:bg-slate-800/50 transition-colors scale-95 duration-150 ease-out relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error border-2 border-white"></span>
+</button>
+<button class="p-2 rounded-full text-slate-500 dark:text-slate-400 hover:bg-violet-50/50 dark:hover:bg-slate-800/50 transition-colors scale-95 duration-150 ease-out">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-6 w-px bg-slate-200 mx-2"></div>
+<button class="flex items-center gap-2 p-1 pr-3 rounded-full hover:bg-violet-50/50 transition-colors border border-transparent hover:border-slate-200">
+<div class="w-8 h-8 rounded-full bg-gradient-to-br from-tertiary-fixed to-secondary-fixed flex items-center justify-center overflow-hidden border border-white">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="professional headshot of a person in a well lit studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvNevlEgpZinrBNMXMgEama_KucSnwY_COV4Dr9tSzyCXAd3wc9H1s4AGQ4kiMZwntzHctIEuhK9iSUsL4ddNvnc52ihAweQjBfhzawpQuGJd2rsT7ZsjoSIa8h3fldukGIaY2A6IELyzpgDPTyDPzXQbyeXqYb3vJHUCP3giKyslY3G6_8fr93CZCmYgdsU826mOLnoZw0FnpQZkY7SjteEpmdncGomcunEp3PwMVEJpoexuopq4dKMNadV7lo2k6EuDjmQzXAd28"/>
+</div>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-page pb-24">
+<div class="max-w-[1440px] mx-auto">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-stack-lg">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight mb-2">Leads Pipeline</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xl">Manage and qualify incoming opportunities. Prioritize leads with high engagement scores to optimize conversion rates.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface text-on-surface border border-outline-variant hover:border-outline hover:bg-surface-variant transition-all font-body-sm text-body-sm font-medium shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 18px;">filter_list</span>
+                            Filter
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface text-on-surface border border-outline-variant hover:border-outline hover:bg-surface-variant transition-all font-body-sm text-body-sm font-medium shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+                            Export
+                        </button>
+<button class="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-primary to-primary-container text-on-primary hover:shadow-[0_8px_20px_rgba(83,0,183,0.3)] transition-all duration-300 transform hover:-translate-y-0.5 font-body-sm text-body-sm font-semibold border border-primary-fixed/20 shadow-md">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                            New Lead
+                        </button>
+</div>
+</div>
+<!-- Glass Table Container -->
+<div class="glass-panel rounded-xl shadow-[0_12px_40px_-12px_rgba(109,40,217,0.1)] overflow-hidden flex flex-col relative">
+<!-- Subtle top highlight -->
+<div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white to-transparent opacity-80"></div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-variant/60 bg-surface-container-lowest/50">
+<th class="py-4 px-6 font-body-sm text-body-sm font-medium text-on-surface-variant whitespace-nowrap">
+<div class="flex items-center gap-2 cursor-pointer hover:text-on-surface transition-colors">
+                                            Name <span class="material-symbols-outlined" style="font-size: 16px;">arrow_drop_down</span>
+</div>
+</th>
+<th class="py-4 px-6 font-body-sm text-body-sm font-medium text-on-surface-variant whitespace-nowrap">Company</th>
+<th class="py-4 px-6 font-body-sm text-body-sm font-medium text-on-surface-variant whitespace-nowrap">Source</th>
+<th class="py-4 px-6 font-body-sm text-body-sm font-medium text-on-surface-variant whitespace-nowrap">
+<div class="flex items-center gap-2 cursor-pointer hover:text-on-surface transition-colors">
+                                            Score <span class="material-symbols-outlined" style="font-size: 16px;">arrow_drop_down</span>
+</div>
+</th>
+<th class="py-4 px-6 font-body-sm text-body-sm font-medium text-on-surface-variant whitespace-nowrap">Status</th>
+<th class="py-4 px-6 font-body-sm text-body-sm font-medium text-on-surface-variant whitespace-nowrap">Owner</th>
+<th class="py-4 px-6 font-body-sm text-body-sm font-medium text-on-surface-variant whitespace-nowrap text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant/40">
+<!-- Row 1 -->
+<tr class="hover:bg-primary-fixed/30 transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-caps text-label-caps">
+                                                EC
+                                            </div>
+<div>
+<div class="font-body-base text-body-base font-medium text-on-surface group-hover:text-primary transition-colors">Elena Carter</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">elena@novatech.io</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 font-body-sm text-body-sm text-on-surface">NovaTech Solutions</td>
+<td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">Inbound Demo</td>
+<td class="py-4 px-6">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container-high border border-surface-dim font-body-sm text-body-sm font-semibold text-primary">
+<span class="material-symbols-outlined text-primary" style="font-size: 14px; font-variation-settings: 'FILL' 1;">local_fire_department</span>
+                                            94
+                                        </div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps tracking-wide border border-primary-fixed-dim/50">
+                                            Qualified
+                                        </span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<img alt="Owner" class="w-6 h-6 rounded-full border border-white shadow-sm" data-alt="small circular avatar of a professional" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADpJ01gH3sQ-aQfFOikoc1eOxzFVpo_CLyGXa53VvGP9aLHIpMY9xUWOw9qwzb0mubWBD1E8Ot5AdF2cds-IatsfZMt7kjh1Jl-rat8RdhX5IlDwtRHHr6HhvEZTgdNB8vdPCvhSH6Z-2D1WB02ta6oEsc57CXw9ANFpW0VFPtDUrPycG4s72LlH--dxLr0iiTOsYqyjJSrtAdWp1OFJ3G-7pd7_LxLxrYOAdYQ59JKEaE7w_JryXuCpCUX5vMpaunMN1omo22eVtE"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sarah J.</span>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="p-1.5 rounded-md text-on-surface-variant hover:text-primary hover:bg-primary-fixed transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" style="font-size: 20px;">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary-fixed/30 transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-tertiary-container text-on-tertiary flex items-center justify-center font-label-caps text-label-caps">
+                                                MR
+                                            </div>
+<div>
+<div class="font-body-base text-body-base font-medium text-on-surface group-hover:text-primary transition-colors">Marcus Reed</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">m.reed@apexcorp.com</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 font-body-sm text-body-sm text-on-surface">Apex Financial</td>
+<td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">Webinar - Q3</td>
+<td class="py-4 px-6">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container border border-surface-variant font-body-sm text-body-sm font-medium text-on-surface">
+                                            72
+                                        </div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-variant text-on-surface-variant font-label-caps text-label-caps tracking-wide border border-outline-variant/50">
+                                            Contacted
+                                        </span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-dim text-on-surface-variant flex items-center justify-center font-label-caps text-[10px] border border-white shadow-sm">
+                                                DW
+                                            </div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">David W.</span>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="p-1.5 rounded-md text-on-surface-variant hover:text-primary hover:bg-primary-fixed transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" style="font-size: 20px;">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary-fixed/30 transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<img alt="Lead" class="w-9 h-9 rounded-full object-cover border-2 border-surface" data-alt="headshot of a young professional woman smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAXHWjfWPq17Zgx4BNHSQsuNL5H8l1_diwUYiiwrRcZUy2gqTkfUUC3iMKRudHfCH32syG-9uCjOt4YZ0E9rITCDJbtIlrUx-GW5q2PsnIqEGa3sPQEBX9dfQuuiZODllPIdiy38-I1WSvaKSPXwvEprrNv11AScImXOL-vy_vLA4ucFn1bFi4-D2MC53lbXZLJ2Rlcs-6T_kjbalhqKi2vYKHOF9vc0y_nNhAG_0EKbiomedffpR3MleVEF3g2TTPNDerWGrwdjHR"/>
+<div>
+<div class="font-body-base text-body-base font-medium text-on-surface group-hover:text-primary transition-colors">Chloe Zhang</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">chloe@lumisense.ai</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 font-body-sm text-body-sm text-on-surface">LumiSense AI</td>
+<td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">Referral</td>
+<td class="py-4 px-6">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container-lowest border border-outline-variant/30 font-body-sm text-body-sm font-medium text-on-surface-variant">
+                                            45
+                                        </div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-inverse-on-surface text-primary font-label-caps text-label-caps tracking-wide border border-primary-fixed/40">
+<span class="w-1.5 h-1.5 rounded-full bg-primary mr-1.5 animate-pulse"></span>
+                                            New
+                                        </span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<img alt="Owner" class="w-6 h-6 rounded-full border border-white shadow-sm" data-alt="small circular avatar of a professional" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-XRSwRjGKtPivJT8T5EplnG83iK0HzhF-nyWFGrcz_knoyCK2_tlgq4oAbUwsb7jY3qDb9D1QGyiUyHPoZaw6p3OYIau9NljOgKyHPovI21zf42uZDVZ0l8oflo-U0PMZEn-Zr9NLbv2TZ0SWifk9cw1hSrUgmf65aCGtfYxtABzfHv9kugNyahB6SrsglutoiVjZD3eoxWJdTZ-QcR905_FbsNbYf94HA18zBEyjgS9KQ8dw6C-Z6KF0gYB3fFg8ptf6ULxLpSgY"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sarah J.</span>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="p-1.5 rounded-md text-on-surface-variant hover:text-primary hover:bg-primary-fixed transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" style="font-size: 20px;">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-primary-fixed/30 transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-dim text-on-surface flex items-center justify-center font-label-caps text-label-caps">
+                                                JD
+                                            </div>
+<div>
+<div class="font-body-base text-body-base font-medium text-on-surface group-hover:text-primary transition-colors">James Duncan</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">jduncan@logix.net</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 font-body-sm text-body-sm text-on-surface">Logix Networks</td>
+<td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">Cold Outreach</td>
+<td class="py-4 px-6">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container-high border border-surface-dim font-body-sm text-body-sm font-semibold text-primary">
+<span class="material-symbols-outlined text-primary" style="font-size: 14px; font-variation-settings: 'FILL' 1;">local_fire_department</span>
+                                            88
+                                        </div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps tracking-wide border border-primary-fixed-dim/50">
+                                            Qualified
+                                        </span>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-tertiary-container text-on-tertiary flex items-center justify-center font-label-caps text-[10px] border border-white shadow-sm">
+                                                AL
+                                            </div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Alex L.</span>
+</div>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="p-1.5 rounded-md text-on-surface-variant hover:text-primary hover:bg-primary-fixed transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined" style="font-size: 20px;">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="border-t border-surface-variant/60 bg-surface/50 px-6 py-4 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing 1 to 4 of 42 entries</span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded border border-outline-variant text-outline hover:bg-surface-variant transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined" style="font-size: 18px;">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded bg-primary text-on-primary font-body-sm text-body-sm font-medium flex items-center justify-center">1</button>
+<button class="w-8 h-8 rounded text-on-surface-variant hover:bg-surface-variant transition-colors font-body-sm text-body-sm font-medium flex items-center justify-center">2</button>
+<button class="w-8 h-8 rounded text-on-surface-variant hover:bg-surface-variant transition-colors font-body-sm text-body-sm font-medium flex items-center justify-center">3</button>
+<span class="px-1 text-outline">...</span>
+<button class="p-1.5 rounded border border-outline-variant text-on-surface hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
